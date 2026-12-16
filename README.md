@@ -1,6 +1,6 @@
 # Hi, I'm B Donald Harris 👋🏾
 
-**Apostolic Technologist | Founder | Builder | Community Leader**
+**Founder | Builder | Community Leader**
 
 For more than two decades I've designed software systems, led engineering teams, and built technology that helps people solve meaningful problems.
 
