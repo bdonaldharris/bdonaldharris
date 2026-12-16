@@ -46,6 +46,7 @@ jobs:
       - name: Collect metrics and render SVG
         env:
           PROFILE_METRICS_TOKEN: ${{ secrets.PROFILE_METRICS_TOKEN }}
+          PROFILE_CONTRIBUTIONS_TOKEN: ${{ secrets.PROFILE_CONTRIBUTIONS_TOKEN }}
         run: node .github/scripts/update-engineering-activity.mjs
       - name: Publish generated SVG if changed
         shell: bash

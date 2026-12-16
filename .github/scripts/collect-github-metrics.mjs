@@ -44,8 +44,8 @@ export function validateMetrics(data) {
   if (data.languages.length && Math.abs(data.languages.reduce((s,l)=>s+l.share,0)-1)>1e-8) throw new Error("Incomplete language distribution");
   return data;
 }
-export function makeClient(token, fetcher=fetch) {
-  if (!token) throw new Error("PROFILE_METRICS_TOKEN is required");
+export function makeClient(token, fetcher=fetch, secretName="PROFILE_METRICS_TOKEN") {
+  if (!token) throw new Error(secretName+" is required");
   const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","User-Agent":"profile-engineering-activity"};
   async function request(path, options={}) {
     const response = await fetcher("https://api.github.com"+path,{...options, headers:{...headers,"Content-Type":"application/json"},signal:AbortSignal.timeout(30000)});
@@ -77,10 +77,14 @@ async function* pages(fetchPage) {
     if (cursor) seen.add(cursor);
   } while(cursor);
 }
-export async function collect(config,client,now=new Date()) {
+export async function collect(config,client,now=new Date(),contributionsClient=client) {
   if (!/^[a-zA-Z0-9-]+$/.test(config.username)) throw new Error("Invalid GitHub username");
   const {today,from,to}=period(now);
-  const response=await client.gql(`query($login:String!,$from:DateTime!,$to:DateTime!){
+  if (contributionsClient!==client) {
+    const repositoryViewer=await client.gql("query { viewer { login } }");
+    if (repositoryViewer.viewer?.login?.toLowerCase()!==config.username.toLowerCase()) throw new Error("Metrics token must belong to the profile owner");
+  }
+  const response=await contributionsClient.gql(`query($login:String!,$from:DateTime!,$to:DateTime!){
     viewer { login }
     user(login:$login){ contributionsCollection(from:$from,to:$to){
       restrictedContributionsCount totalCommitContributions totalPullRequestContributions totalPullRequestReviewContributions totalIssueContributions

@@ -4,7 +4,9 @@ import {render} from "./render-engineering-activity.mjs";
 const config=JSON.parse(await fs.readFile(new URL("./engineering-activity.config.json",import.meta.url),"utf8"));
 const destination=new URL("../../assets/engineering-activity.svg",import.meta.url);
 try {
-  const data=await collect(config,makeClient(process.env.PROFILE_METRICS_TOKEN));
+  const repositoryClient=makeClient(process.env.PROFILE_METRICS_TOKEN);
+  const contributionsClient=makeClient(process.env.PROFILE_CONTRIBUTIONS_TOKEN,fetch,"PROFILE_CONTRIBUTIONS_TOKEN");
+  const data=await collect(config,repositoryClient,new Date(),contributionsClient);
   const svg=render(data,config);
   // Only replace last good result after complete collection and rendering.
   const temp=new URL("../../assets/.engineering-activity.tmp",import.meta.url);

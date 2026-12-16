@@ -26,3 +26,15 @@ test("missing credential, graphQL errors and incomplete REST search fail",async(
 test("strict validation rejects missing metrics and invalid shares",()=>{assert.throws(()=>validateMetrics({metrics:{},languages:[]}),/Incomplete/);const metrics=Object.fromEntries(METRICS.map(k=>[k,0]));assert.throws(()=>validateMetrics({metrics,languages:[{name:"Go",bytes:2,share:.5}]}),/Incomplete/)});
 test("renderer embeds icons and safe text, deterministic output",async()=>{const data=await collect(config,client(),now);data.languages=[{name:"Go",bytes:65,share:.65},{name:"C#",bytes:35,share:.35}];const svg=render(data,config);assert.equal(svg,render(data,config));assert.match(svg,/bar-green/);assert.match(svg,/bar-purple/);assert.match(svg,/as of 2026-12-15 UTC/);assert.doesNotMatch(svg,/<script|href="https?:\/\//);assert.match(svg,/python-original-a/);data.languages=[{name:"<script>",bytes:1,share:1}];assert.match(render(data,config),/&lt;script&gt;/)});
 test("pending graphic makes no fabricated contributions claim",()=>{const svg=render({},config,{pending:true});assert.match(svg,/Awaiting first successful update/);assert.doesNotMatch(svg,/9,281/);assert.match(svg,/Awaiting metrics/)});
+
+test("separate tokens route the contribution query only to the contributions client",async()=>{
+  const fixture=client();
+  let calendarCalls=0, repositoryCalls=0;
+  const contributionsClient={async gql(q,v){assert.match(q,/contributionsCollection/);calendarCalls++;return fixture.gql(q,v);}};
+  const repoClient={async gql(q,v){assert.doesNotMatch(q,/contributionsCollection/);repositoryCalls++;if(q.includes("viewer { login }"))return {viewer:{login:config.username}};return fixture.gql(q,v);},mergedCount:(...args)=>fixture.mergedCount(...args)};
+  const data=await collect(config,repoClient,now,contributionsClient);
+  assert.equal(data.metrics.contributions,8);assert.equal(calendarCalls,1);assert.equal(repositoryCalls,6);
+  const wrong={...repoClient,async gql(){return {viewer:{login:"wrong"}}}};
+  await assert.rejects(collect(config,wrong,now,contributionsClient),/owner/);
+});
+test("missing contribution credential has explicit fail-closed error",()=>assert.throws(()=>makeClient("",fetch,"PROFILE_CONTRIBUTIONS_TOKEN"),/PROFILE_CONTRIBUTIONS_TOKEN is required/));
