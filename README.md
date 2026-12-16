@@ -52,6 +52,16 @@ For more than two decades I've designed software systems, led engineering teams,
 
 ---
 
+## Builder Archetype
+
+**Apostolic Technologist. What's that? You ask.**
+
+It describes a way of being at the intersection of faith, technology, leadership, teaching, and entrepreneurship. Different expressions of one missional assignment: to build, develop capability in others, and create opportunities for them to build independently.
+
+It's not a title or a role. It's the underlying pattern of who I am and how I build.
+
+---
+
 ## Writing & Speaking
 
 I write and speak about software craftsmanship, AI, organizational intelligence, and building technology with intention.
