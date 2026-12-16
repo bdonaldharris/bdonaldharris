@@ -1,0 +1,78 @@
+name: Validate two-token metrics (temporary)
+on:
+  push:
+    branches:
+      - feat/engineering-activity-dashboard
+    paths:
+      - '.github/workflows/validate-engineering-activity.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.repository == 'bdonaldharris/bdonaldharris' && github.ref == 'refs/heads/feat/engineering-activity-dashboard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Validate separate credentials and coverage
+        env:
+          PROFILE_METRICS_TOKEN: ${{ secrets.PROFILE_METRICS_TOKEN }}
+          PROFILE_CONTRIBUTIONS_TOKEN: ${{ secrets.PROFILE_CONTRIBUTIONS_TOKEN }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs/promises';
+          import { collect, makeClient, period } from './.github/scripts/collect-github-metrics.mjs';
+          import { render } from './.github/scripts/render-engineering-activity.mjs';
+          const config=JSON.parse(await fs.readFile('.github/scripts/engineering-activity.config.json','utf8'));
+          const allowed=/^(PROFILE_METRICS_TOKEN is required|GitHub API request failed \(HTTP \d{3}\)|GitHub GraphQL returned incomplete data|Metrics token must belong to the profile owner|Contribution coverage incomplete: restricted activity remains|Incomplete contribution calendar|Contribution calendar total mismatch|Incomplete merged pull request search|Incomplete or invalid metrics|Invalid streaks|Incomplete language data|Invalid language data|Invalid language total|Incomplete language distribution|Invalid language distribution|Credential owner mismatch)$/i;
+          function safe(error){return allowed.test(error.message)?error.message:'redacted failure';}
+          const now=new Date();
+          const {from,to}=period(now);
+          let classic, fine, failed=false;
+          for (const [label, value] of [['contributions',process.env.PROFILE_CONTRIBUTIONS_TOKEN],['repository',process.env.PROFILE_METRICS_TOKEN]]) {
+            if (!value) {console.error(label+' credential missing'); failed=true; continue;}
+            const client=makeClient(value);
+            try {
+              const r=await client.gql('query { viewer { login } }');
+              if (r.viewer?.login?.toLowerCase()!==config.username.toLowerCase()) throw Error('Credential owner mismatch');
+              console.log(label+' credential authenticated as profile owner');
+              if(label==='contributions') classic=client; else fine=client;
+            } catch(e){console.error(label+' authentication: '+safe(e));failed=true;}
+          }
+          if(failed) process.exit(1);
+          const checks=[
+            ['classic contribution calendar',async()=>{const r=await classic.gql('query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){restrictedContributionsCount contributionCalendar{totalContributions}}}}',{login:config.username,from,to});const c=r.user.contributionsCollection; console.log('Classic credential aggregate calendar total: '+c.contributionCalendar.totalContributions+'; restricted contributions: '+c.restrictedContributionsCount);if(c.restrictedContributionsCount!==0) throw Error('Contribution coverage incomplete: restricted activity remains');}],
+            ['fine-grained discussion query',async()=>{await fine.gql('query($login:String!){user(login:$login){repositoryDiscussions(first:1,orderBy:{field:CREATED_AT,direction:DESC}){nodes{createdAt} pageInfo{hasNextPage endCursor}}}}',{login:config.username});}],
+            ['fine-grained repository language query',async()=>{await fine.gql('query($login:String!){user(login:$login){repositories(first:1,ownerAffiliations:[OWNER],isFork:false){nodes{id languages(first:1){edges{size node{name}} pageInfo{hasNextPage endCursor}}} pageInfo{hasNextPage endCursor}}}}',{login:config.username});}],
+            ['fine-grained merged PR query',async()=>{await fine.mergedCount(config.username,from,to);}]
+          ];
+          for(const [name,fn] of checks){try{await fn();console.log(name+': PASSED');}catch(e){console.error(name+': FAILED ('+safe(e)+')');failed=true;}}
+          if(failed) process.exit(1);
+          let stage='calendar';
+          try{
+            const client={
+              async gql(query,variables){stage=query.includes('contributionsCollection')?'calendar':query.includes('repositoryDiscussions')?'discussions':'languages';return (query.includes('contributionsCollection')?classic:fine).gql(query,variables);},
+              async mergedCount(...args){stage='merged PRs';return fine.mergedCount(...args);}
+            };
+            const data=await collect(config,client,now);
+            stage='rendering';
+            await fs.mkdir('validation-output',{recursive:true});
+            await fs.writeFile('validation-output/engineering-activity.svg',render(data,config));
+            console.log('Validated aggregate metrics: '+JSON.stringify(data.metrics));
+            console.log('Validated language shares: '+JSON.stringify(data.languages.map(({name,share})=>({name,percent:Number((share*100).toFixed(2))}))));
+            console.log('Two-token collection and rendering succeeded; no files committed.');
+          }catch(e){console.error('Full validation failed during '+stage+': '+safe(e));process.exitCode=1;}
+          JS
+      - name: Save aggregate SVG preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engineering-activity-validation
+          path: validation-output/engineering-activity.svg
+          retention-days: 3
+          if-no-files-found: error
