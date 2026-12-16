@@ -36,9 +36,8 @@ For more than two decades I've designed software systems, led engineering teams,
   </tr>
 </table>
 
----
 
-## Current Interests
+### Current Interests
 
 <p>
   <img src="./assets/profile-labels/interest-ai-assisted-software-engineering.svg" alt="AI-assisted software engineering">
@@ -50,34 +49,29 @@ For more than two decades I've designed software systems, led engineering teams,
   <img src="./assets/profile-labels/interest-community-building.svg" alt="Community building">
 </p>
 
----
+### Builder Archetype
 
-## Builder Archetype
-
-**Apostolic Technologist. What's that? You ask.**
+**Apostolic Technologist. What's that? 🤔 you ask.**
 
 It describes a way of being at the intersection of faith, technology, leadership, teaching, and entrepreneurship. Different expressions of one missional assignment: to build, develop capability in others, and create opportunities for them to build independently.
 
 It's not a title or a role. It's the underlying pattern of who I am and how I build.
 
----
-
-## Writing & Speaking
-
-I write and speak about software craftsmanship, AI, organizational intelligence, and building technology with intention.
-
-### Latest Essays
+### Public Presence
 
 <!-- LATEST-ESSAYS:START -->
 - [Building the Garage While Working in It](https://bdonaldharris.com/essays/building-the-garage-while-working-in-it)
 - [From Building with AI to Engineering with AI: My Journey Toward Builder Garage](https://bdonaldharris.com/essays/from-building-with-ai-to-engineering-with-ai)
 <!-- LATEST-ESSAYS:END -->
 
-[Read more essays →](https://bdonaldharris.com/essays)
+<p>
+  <a href="https://bitvoices.network/share/profiles/bdonald"><img src="./assets/profile-labels/presence-bitvoices-profile.svg" alt="BitVoices Profile"></a>
+  <a href="https://www.youtube.com/playlist?list=PLBvSthjBhCTU"><img src="./assets/profile-labels/presence-bit-voices-podcast.svg" alt="BIT Voices Podcast"></a>
+  <a href="https://dev.to/bdonald"><img src="./assets/profile-labels/presence-dev-community.svg" alt="DEV Community"></a>
+  <a href="https://coderlegion.com/user/BDonaldTechnologist/posts"><img src="./assets/profile-labels/presence-coderlegion.svg" alt="CoderLegion"></a>
+</p>
 
----
-
-## Connect
+### Connect
 
 <p>
   <a href="https://www.bdonaldharris.com"><img src="./assets/profile-labels/connect-personal-website.svg" alt="Personal Website"></a>
