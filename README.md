@@ -69,6 +69,7 @@ It's not a title or a role. It's the underlying pattern of who I am and how I bu
   <a href="https://www.youtube.com/playlist?list=PLBvSthjBhCTU"><img src="./assets/profile-labels/presence-bit-voices-podcast.svg" alt="BIT Voices Podcast"></a>
   <a href="https://dev.to/bdonald"><img src="./assets/profile-labels/presence-dev-community.svg" alt="DEV Community"></a>
   <a href="https://coderlegion.com/user/BDonaldTechnologist/posts"><img src="./assets/profile-labels/presence-coderlegion.svg" alt="CoderLegion"></a>
+  <a href="https://substack.com/@bdonaldh/posts"><img src="./assets/profile-labels/presence-substack.svg" alt="Substack"></a>
 </p>
 
 ### Connect
