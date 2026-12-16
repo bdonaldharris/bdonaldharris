@@ -1,6 +1,6 @@
 # Engineering Activity dashboard
 
-The profile README references a self-contained SVG. Its data is refreshed daily by the Engineering Activity workflow, or manually with **Run workflow** after the workflow is on main. The initial graphic deliberately has no fabricated metrics.
+The profile README references a self-contained SVG. Its data is refreshed daily by the Engineering Activity workflow, or manually with **Run workflow** after the workflow is on main. The committed graphic was generated from the successfully validated two-token collection; it contains aggregate metrics only.
 
 ## Configure authenticated collection
 
