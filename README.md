@@ -1,6 +1,6 @@
 # Hi, I'm B Donald Harris 👋🏾
 
-Software engineer, founder, and builder.
+**Apostolic Technologist | Founder | Builder | Community Leader**
 
 For more than two decades I've designed software systems, led engineering teams, and built technology that helps people solve meaningful problems.
 
@@ -8,39 +8,33 @@ For more than two decades I've designed software systems, led engineering teams,
 
 **Today, I'm focused on building three long-term initiatives.**
 
----
-
-## 🛠️ Builder Garage
-
-**Open-source infrastructure for agentic software engineering.**
-
-Builder Garage brings together reusable engineering skills, specialized agents, independent inspection, and shipping workflows to help builders construct software with intention and accountability.
-
-🔗 [https://github.com/bdonaldharris/builder-garage](https://github.com/bdonaldharris/builder-garage)
-
----
-
-## 🧭 HindSite
-
-**Workflow intelligence for software builders.**
-
-HindSite helps software teams capture, understand, and learn from the way software is actually built—transforming everyday development workflows into reusable organizational intelligence.
-
-> *Reveal workflow, not expose infrastructure.*
-
-🌐 https://hindsite.pro
-
----
-
-## 🌎 BitVoices Network
-
-**Built By Builders • For Builders**
-
-BitVoices Network exists to connect, encourage, and elevate Black builders through authentic community, meaningful conversations, and shared experiences.
-
-Community is culture—not features.
-
-🌐 https://bitvoices.network
+<table width="100%">
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="https://github.com/bdonaldharris/builder-garage"><img src="./assets/initiatives/builder-garage.webp" width="240" alt="Builder Garage logo"></a>
+      <h3>Builder Garage</h3>
+      <p><strong>Open-source infrastructure for agentic software engineering.</strong></p>
+      <p>Reusable skills, specialized agents, and disciplined engineering workflows.</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://hindsite.pro"><img src="./assets/initiatives/hindsite.webp" width="240" alt="HindSite logo"></a>
+      <h3>HindSite</h3>
+      <p><strong>Workflow intelligence for software builders.</strong></p>
+      <p>Helping software teams capture, understand, and learn from how they build.</p>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="https://bitvoices.network"><img src="./assets/initiatives/bitvoices-network.webp" width="240" alt="BitVoices Network logo"></a>
+      <h3>BitVoices Network</h3>
+      <p><strong>Built By Builders. For Builders.</strong></p>
+      <p>Connecting, encouraging, and elevating Black builders.</p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/bdonaldharris/builder-garage">View repository</a></td>
+    <td align="center"><a href="https://hindsite.pro">Visit HindSite</a></td>
+    <td align="center"><a href="https://bitvoices.network">Visit BitVoices</a></td>
+  </tr>
+</table>
 
 ---
 
