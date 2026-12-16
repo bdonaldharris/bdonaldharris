@@ -4,6 +4,8 @@ Software engineer, founder, and builder.
 
 For more than two decades I've designed software systems, led engineering teams, and built technology that helps people solve meaningful problems.
 
+![Engineering Activity](./assets/engineering-activity.svg)
+
 **Today, I'm focused on building three long-term initiatives.**
 
 ---
