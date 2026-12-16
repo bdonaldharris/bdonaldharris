@@ -40,13 +40,15 @@ For more than two decades I've designed software systems, led engineering teams,
 
 ## Current Interests
 
-- AI-assisted software engineering
-- Agentic development workflows
-- Workflow intelligence
-- Software architecture
-- Developer experience
-- Technical leadership
-- Community building
+<p>
+  <img src="./assets/profile-labels/interest-ai-assisted-software-engineering.svg" alt="AI-assisted software engineering">
+  <img src="./assets/profile-labels/interest-agentic-development-workflows.svg" alt="Agentic development workflows">
+  <img src="./assets/profile-labels/interest-workflow-intelligence.svg" alt="Workflow intelligence">
+  <img src="./assets/profile-labels/interest-software-architecture.svg" alt="Software architecture">
+  <img src="./assets/profile-labels/interest-developer-experience.svg" alt="Developer experience">
+  <img src="./assets/profile-labels/interest-technical-leadership.svg" alt="Technical leadership">
+  <img src="./assets/profile-labels/interest-community-building.svg" alt="Community building">
+</p>
 
 ---
 
@@ -67,9 +69,8 @@ I write and speak about software craftsmanship, AI, organizational intelligence,
 
 ## Connect
 
-- 🌐 Website — https://www.bdonaldharris.com
-- 💼 LinkedIn — https://www.linkedin.com/in/briandharris
-- 🌐 NotableBIT — https://www.notablebit.com
-- 🛠️ Builder Garage — https://github.com/bdonaldharris/builder-garage
-- 🌎 BitVoices Network — https://bitvoices.network
-- 🧭 HindSite — https://hindsite.pro
+<p>
+  <a href="https://www.bdonaldharris.com"><img src="./assets/profile-labels/connect-personal-website.svg" alt="Personal Website"></a>
+  <a href="https://www.linkedin.com/in/briandharris"><img src="./assets/profile-labels/connect-linkedin.svg" alt="LinkedIn"></a>
+  <a href="https://www.notablebit.com"><img src="./assets/profile-labels/connect-notablebit.svg" alt="NotableBIT"></a>
+</p>
